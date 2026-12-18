@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090b12">
+<meta name="description" content="Farhad Martin — начинающий frontend-разработчик. HTML, CSS, JavaScript и React.">
+<title>Martin — Frontend Developer</title>
+<style>
+:root{--bg:#090b12;--panel:#111522;--panel2:#171d2c;--text:#f4f6ff;--muted:#9aa4ba;--line:#293149;--accent:#8b7cff;--cyan:#54d6e8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#25214d 0,transparent 34%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}.wrap{width:min(1080px,calc(100% - 40px));margin:auto}
+nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}
+.logo{font-weight:900;letter-spacing:1.5px;font-size:20px}.logo span{color:var(--accent)}
+.links{display:flex;gap:28px;color:var(--muted);font-size:14px}.links a:hover{color:white}
+.menu{display:none;background:transparent;color:white;border:1px solid var(--line);padding:8px 12px;border-radius:10px}
+.hero{min-height:610px;display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:40px;padding:80px 0}
+.eyebrow,.section-tag{color:var(--cyan);font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:800}
+h1{font-size:clamp(48px,8vw,88px);line-height:.98;letter-spacing:-4px;margin:20px 0}
+h1 span{background:linear-gradient(100deg,var(--accent),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:590px;color:var(--muted);font-size:18px}
+.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.btn{padding:12px 19px;border-radius:12px;border:1px solid var(--line);font-weight:700;font-size:14px;transition:.2s;display:inline-flex;align-items:center;gap:9px}
+.btn.primary{background:linear-gradient(110deg,#7565ef,#4e9dd8);border:0;color:white}.btn:hover{transform:translateY(-3px);filter:brightness(1.12)}
+.profile-card{background:linear-gradient(145deg,#1a2034,#101522);border:1px solid #ffffff18;border-radius:26px;padding:25px;box-shadow:0 25px 80px #0008;transform:rotate(2deg)}
+.avatar{width:100%;aspect-ratio:1.15;border-radius:18px;background:radial-gradient(circle at 50% 35%,#343b62,#171b2d 65%,#0d101a);display:grid;place-items:center;font-size:100px;font-weight:900;letter-spacing:-8px;color:#d9d6ff}
+.card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:20px}.status{color:#83e5b4;font-size:12px}.status:before{content:"";display:inline-block;width:7px;height:7px;background:#65dfa0;border-radius:50%;margin-right:8px}
+section{padding:70px 0}h2{font-size:clamp(30px,5vw,44px);letter-spacing:-1.5px;margin:8px 0 26px}
+.about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:20px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px}.panel p{color:var(--muted);margin:0}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fact{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:16px}.fact strong{display:block;font-size:21px}.fact small{color:var(--muted)}
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.skill{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:20px;transition:.2s}.skill:hover,.project:hover{transform:translateY(-5px);border-color:#766bdb}
+.skill-icon{font-size:27px}.skill h3{margin:9px 0 3px}.skill p{font-size:13px;color:var(--muted);margin:0}
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.project{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.2s}
+.project-art{height:180px;display:grid;place-items:center;background:linear-gradient(135deg,#29224e,#132e43);font-size:48px}.project:nth-child(2) .project-art{background:linear-gradient(135deg,#183b3c,#29234b)}
+.project-body{padding:22px}.project-body p{color:var(--muted);font-size:14px}.tag{display:inline-block;border:1px solid var(--line);border-radius:30px;padding:4px 9px;color:#c7c9ff;font-size:11px;margin:3px 4px 0 0}
+.note{font-size:12px;color:var(--muted);margin-top:12px}
+.contact{background:linear-gradient(120deg,#191a38,#102333);border:1px solid #55518a66;border-radius:24px;padding:34px;display:flex;justify-content:space-between;align-items:center;gap:20px}.contact p{color:var(--muted);margin:0}.contact h2{margin-bottom:8px}
+footer{padding:30px 0;color:var(--muted);font-size:12px;border-top:1px solid #ffffff12;margin-top:70px;display:flex;justify-content:space-between;gap:15px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}.reveal.show{opacity:1;transform:none}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:65px 0;gap:32px}.profile-card{max-width:360px}.about-grid{grid-template-columns:1fr}.skills{grid-template-columns:repeat(2,1fr)}.projects{grid-template-columns:1fr}.links{display:none}.menu{display:block}.links.open{display:flex;position:absolute;z-index:5;top:68px;right:20px;background:var(--panel);padding:18px;border:1px solid var(--line);border-radius:14px;flex-direction:column;gap:12px}.contact{align-items:flex-start;flex-direction:column}h1{letter-spacing:-2px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <a class="logo" href="#home">MARTIN<span>.</span></a>
+  <div class="links" id="links"><a href="#about">Обо мне</a><a href="#skills">Навыки</a><a href="#projects">Проекты</a><a href="#contact">Контакты</a></div>
+  <button class="menu" id="menu" aria-label="Открыть меню">☰</button>
+</nav>
+<main>
+<section class="hero" id="home">
+  <div class="reveal">
+    <div class="eyebrow">Начинающий frontend-разработчик</div>
+    <h1>Привет, я<br><span>Farhad Martin.</span></h1>
+    <p class="lead">Создаю сайты, изучаю веб-разработку и превращаю идеи в работающие проекты. Сейчас мой главный инструмент — любопытство и желание становиться лучше.</p>
+    <div class="actions"><a class="btn primary" href="#projects">Посмотреть проекты ↗</a><a class="btn" href="#contact">Связаться со мной</a></div>
+  </div>
+  <div class="profile-card reveal">
+    <div class="avatar">M.</div>
+    <div class="card-foot"><strong>Martin / Farhad</strong><span class="status">Учусь и создаю</span></div>
+  </div>
+</section>
+<section id="about" class="reveal">
+  <div class="section-tag">01 / Обо мне</div><h2>Код — это способ создавать.</h2>
+  <div class="about-grid">
+    <div class="panel"><p>Меня зовут Фархад, в интернете я известен как Martin. Мне 13 лет, я начинающий разработчик, который уже умеет создавать сайты и продолжает развиваться во frontend. Работаю с HTML, CSS, JavaScript и React. Люблю технологии, эксперименты с дизайном и идеи, которые можно воплотить в коде. Моя цель — расти как программист и однажды создавать большие и полезные продукты.</p></div>
+    <div class="facts"><div class="fact"><strong>13</strong><small>лет</small></div><div class="fact"><strong>04</strong><small>основных технологии</small></div><div class="fact"><strong>Web</strong><small>направление</small></div><div class="fact"><strong>∞</strong><small>идей для проектов</small></div></div>
+  </div>
+</section>
+<section id="skills" class="reveal">
+  <div class="section-tag">02 / Мой стек</div><h2>Технологии</h2>
+  <div class="skills">
+    <article class="skill"><div class="skill-icon">🌐</div><h3>HTML</h3><p>Структура и семантика страниц.</p></article>
+    <article class="skill"><div class="skill-icon">🎨</div><h3>CSS</h3><p>Стили, адаптивность и анимации.</p></article>
+    <article class="skill"><div class="skill-icon">⚡</div><h3>JavaScript</h3><p>Логика и интерактивность сайтов.</p></article>
+    <article class="skill"><div class="skill-icon">⚛️</div><h3>React</h3><p>Компоненты и интерфейсы.</p></article>
+  </div>
+</section>
+<section id="projects" class="reveal">
+  <div class="section-tag">03 / Избранное</div><h2>Проекты и идеи</h2>
+  <div class="projects">
+    <article class="project"><div class="project-art">◈</div><div class="project-body"><h3>NovaDesk</h3><p>Концепт веб-панели в стиле минималистичной операционной системы: рабочее пространство, виджеты и быстрый доступ к инструментам.</p><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div></article>
+    <article class="project"><div class="project-art">⌘</div><div class="project-body"><h3>DevSpace</h3><p>Идея личного пространства разработчика для заметок, списка задач и хранения небольших фрагментов кода.</p><span class="tag">React</span><span class="tag">JavaScript</span><span class="tag">UI Design</span></div></article>
+  </div>
+  <p class="note">NovaDesk и DevSpace — концепты для портфолио, а не заявления о завершённых коммерческих проектах. Здесь можно заменить их своими реальными работами и добавить ссылки на демо или GitHub.</p>
+</section>
+<section id="contact" class="reveal">
+  <div class="contact"><div><div class="section-tag">04 / Контакты</div><h2>Есть идея? Давай обсудим.</h2><p>Открыт к общению о веб-разработке и интересных проектах.</p></div><a class="btn primary" href="https://t.me/your_username" target="_blank" rel="noopener">Telegram ↗</a></div>
+  <p class="note">Перед публикацией замени <b>your_username</b> на свой Telegram username. Не добавляй публично личный номер телефона.</p>
+</section>
+</main>
+<footer><span>© <span id="year"></span> MARTIN. Сделано с интересом к коду.</span><a href="#home">Наверх ↑</a></footer>
+</div>
+<script>
+const menu=document.getElementById('menu'),links=document.getElementById('links');
+menu.addEventListener('click',()=>links.classList.toggle('open'));
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+document.getElementById('year').textContent=new Date().getFullYear();
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');observer.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
